@@ -1,0 +1,269 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+/* Input text transformation */
+input.uppercase {
+  text-transform: uppercase;
+}
+
+input.lowercase {
+  text-transform: lowercase;
+}
+
+:root {
+  --foreground-rgb: 0, 0, 0;
+  /* Role theme CSS variables - will be set dynamically */
+  --role-primary: 249, 115, 22; /* orange-500 */
+  --role-secondary: 59, 130, 246; /* blue-500 */
+  --role-accent: 251, 191, 36; /* amber-400 */
+}
+
+* {
+  @apply transition-colors duration-200;
+}
+
+body {
+  color: rgb(var(--foreground-rgb));
+  background: linear-gradient(135deg, #fff7ed 0%, #fef3e7 25%, #fff7ed 50%, #fef3e7 75%, #fff7ed 100%);
+  background-size: 400% 400%;
+  animation: gradientShift 20s ease infinite;
+  min-height: 100vh;
+  transition: background 0.3s ease;
+}
+
+.dark body {
+  background: linear-gradient(135deg, #0f172a 0%, #1e293b 25%, #0f172a 50%, #1e293b 75%, #0f172a 100%);
+  background-size: 400% 400%;
+  animation: gradientShift 20s ease infinite;
+}
+
+/* Role-based theme backgrounds */
+body.theme-purple {
+  background: linear-gradient(135deg, #faf5ff 0%, #f3e8ff 25%, #faf5ff 50%, #f3e8ff 75%, #faf5ff 100%);
+}
+
+.dark body.theme-purple {
+  background: linear-gradient(135deg, #1e1b4b 0%, #312e81 25%, #1e1b4b 50%, #312e81 75%, #1e1b4b 100%);
+}
+
+body.theme-blue {
+  background: linear-gradient(135deg, #eff6ff 0%, #dbeafe 25%, #eff6ff 50%, #dbeafe 75%, #eff6ff 100%);
+}
+
+.dark body.theme-blue {
+  background: linear-gradient(135deg, #1e3a8a 0%, #1e40af 25%, #1e3a8a 50%, #1e40af 75%, #1e3a8a 100%);
+}
+
+body.theme-orange {
+  background: linear-gradient(135deg, #fff7ed 0%, #fef3e7 25%, #fff7ed 50%, #fef3e7 75%, #fff7ed 100%);
+}
+
+.dark body.theme-orange {
+  background: linear-gradient(135deg, #7c2d12 0%, #9a3412 25%, #7c2d12 50%, #9a3412 75%, #7c2d12 100%);
+}
+
+body.theme-green {
+  background: linear-gradient(135deg, #f0fdf4 0%, #dcfce7 25%, #f0fdf4 50%, #dcfce7 75%, #f0fdf4 100%);
+}
+
+.dark body.theme-green {
+  background: linear-gradient(135deg, #14532d 0%, #166534 25%, #14532d 50%, #166534 75%, #14532d 100%);
+}
+
+body.theme-red {
+  background: linear-gradient(135deg, #fef2f2 0%, #fee2e2 25%, #fef2f2 50%, #fee2e2 75%, #fef2f2 100%);
+}
+
+.dark body.theme-red {
+  background: linear-gradient(135deg, #7f1d1d 0%, #991b1b 25%, #7f1d1d 50%, #991b1b 75%, #7f1d1d 100%);
+}
+
+body.theme-teal {
+  background: linear-gradient(135deg, #f0fdfa 0%, #ccfbf1 25%, #f0fdfa 50%, #ccfbf1 75%, #f0fdfa 100%);
+}
+
+.dark body.theme-teal {
+  background: linear-gradient(135deg, #134e4a 0%, #155e5a 25%, #134e4a 50%, #155e5a 75%, #134e4a 100%);
+}
+
+body.theme-yellow {
+  background: linear-gradient(135deg, #fefce8 0%, #fef9c3 25%, #fefce8 50%, #fef9c3 75%, #fefce8 100%);
+}
+
+.dark body.theme-yellow {
+  background: linear-gradient(135deg, #713f12 0%, #854d0e 25%, #713f12 50%, #854d0e 75%, #713f12 100%);
+}
+
+body.theme-violet {
+  background: linear-gradient(135deg, #faf5ff 0%, #f3e8ff 25%, #faf5ff 50%, #f3e8ff 75%, #faf5ff 100%);
+}
+
+.dark body.theme-violet {
+  background: linear-gradient(135deg, #2e1065 0%, #3b0764 25%, #2e1065 50%, #3b0764 75%, #2e1065 100%);
+}
+
+@keyframes gradientShift {
+  0% {
+    background-position: 0% 50%;
+  }
+  50% {
+    background-position: 100% 50%;
+  }
+  100% {
+    background-position: 0% 50%;
+  }
+}
+
+/* Smooth scrollbar */
+::-webkit-scrollbar {
+  width: 8px;
+  height: 8px;
+}
+
+::-webkit-scrollbar-track {
+  background: rgba(255, 247, 237, 0.5);
+}
+
+.dark ::-webkit-scrollbar-track {
+  background: rgba(28, 25, 23, 0.5);
+}
+
+::-webkit-scrollbar-thumb {
+  background: linear-gradient(180deg, #f97316 0%, #ea580c 100%);
+  border-radius: 10px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: linear-gradient(180deg, #ea580c 0%, #c2410c 100%);
+}
+
+.dark ::-webkit-scrollbar-thumb {
+  background: linear-gradient(180deg, #3b82f6 0%, #2563eb 100%);
+}
+
+.dark ::-webkit-scrollbar-thumb:hover {
+  background: linear-gradient(180deg, #2563eb 0%, #1d4ed8 100%);
+}
+
+/* Animated gradient text */
+.gradient-text {
+  background: linear-gradient(to right, rgb(var(--role-primary)), rgb(var(--role-secondary)));
+  -webkit-background-clip: text;
+  background-clip: text;
+  -webkit-text-fill-color: transparent;
+  animation: shimmer 4s ease-in-out infinite;
+  background-size: 200% auto;
+}
+
+.dark .gradient-text {
+  background: linear-gradient(to right, rgba(var(--role-primary), 0.8), rgba(var(--role-secondary), 0.8));
+  -webkit-background-clip: text;
+  background-clip: text;
+  -webkit-text-fill-color: transparent;
+}
+
+@keyframes shimmer {
+  0%, 100% {
+    background-position: 0% center;
+  }
+  50% {
+    background-position: 100% center;
+  }
+}
+
+/* Glass morphism effect */
+.glass {
+  background: rgba(255, 255, 255, 0.75);
+  backdrop-filter: blur(12px) saturate(180%);
+  border: 1px solid rgba(251, 146, 60, 0.25);
+  box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.05), 0 2px 4px -1px rgba(0, 0, 0, 0.03);
+}
+
+.dark .glass {
+  background: rgba(30, 41, 59, 0.8);
+  backdrop-filter: blur(12px) saturate(180%);
+  border: 1px solid rgba(59, 130, 246, 0.3);
+  box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.3), 0 2px 4px -1px rgba(0, 0, 0, 0.2);
+}
+
+/* Floating animation */
+@keyframes float {
+  0%, 100% {
+    transform: translateY(0px);
+  }
+  50% {
+    transform: translateY(-10px);
+  }
+}
+
+.float-animation {
+  animation: float 3s ease-in-out infinite;
+}
+
+/* Pulse animation for notifications */
+@keyframes pulse-ring {
+  0% {
+    transform: scale(0.8);
+    opacity: 1;
+  }
+  50% {
+    transform: scale(1.2);
+    opacity: 0.5;
+  }
+  100% {
+    transform: scale(0.8);
+    opacity: 1;
+  }
+}
+
+.animate-pulse-ring {
+  animation: pulse-ring 2s cubic-bezier(0.4, 0, 0.6, 1) infinite;
+}
+
+/* Notification badge bounce */
+@keyframes bounce-subtle {
+  0%, 100% {
+    transform: translateY(0);
+  }
+  50% {
+    transform: translateY(-2px);
+  }
+}
+
+.animate-bounce-subtle {
+  animation: bounce-subtle 1s ease-in-out infinite;
+}
+
+/* Page fade-in animation */
+@keyframes fadeIn {
+  from {
+    opacity: 0;
+    transform: translateY(10px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.animate-fade-in {
+  animation: fadeIn 0.3s ease-out;
+}
+
+/* Modal animations */
+@keyframes modalFadeIn {
+  from {
+    opacity: 0;
+    transform: scale(0.95);
+  }
+  to {
+    opacity: 1;
+    transform: scale(1);
+  }
+}
+
+.animate-fade-in {
+  animation: modalFadeIn 0.2s ease-out;
+}
+
